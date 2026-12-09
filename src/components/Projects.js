@@ -1,29 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
-import { projects } from "@/data/portfolio";
+import { digits, getContent, localePath } from "@/data/content";
 import Section from "./Section";
 import { ArrowRightIcon, ExternalIcon, GitHubIcon, PlayIcon } from "./Icons";
 
 export const linkStyles = {
   playstore: {
-    label: "Google Play",
     Icon: PlayIcon,
     className:
       "rounded-lg bg-accent-solid px-3.5 py-2 text-on-accent hover:bg-accent-hover",
   },
   live: {
-    label: "Live demo",
     Icon: ExternalIcon,
     className: "py-2 text-accent hover:text-accent-hover",
   },
   github: {
-    label: "Source code",
     Icon: GitHubIcon,
     className: "py-2 text-body hover:text-heading",
   },
 };
 
-export function ProjectLinks({ links, details }) {
+export function ProjectLinks({ links, details, lang = "en" }) {
+  const { ui } = getContent(lang);
   const visible = links.filter((link) => link.url);
   if (visible.length === 0 && !details) return null;
   return (
@@ -39,7 +37,7 @@ export function ProjectLinks({ links, details }) {
             className={`inline-flex items-center gap-2 transition-colors ${style.className}`}
           >
             <style.Icon className="h-4 w-4" />
-            {link.label ?? style.label}
+            {link.label ?? ui.projects.links[link.type]}
           </a>
         );
       })}
@@ -49,7 +47,7 @@ export function ProjectLinks({ links, details }) {
           aria-label={details.label}
           className="ml-auto inline-flex items-center gap-1.5 py-2 text-accent transition-colors hover:text-accent-hover"
         >
-          Details
+          {ui.projects.details}
           <ArrowRightIcon className="h-4 w-4" />
         </Link>
       )}
@@ -57,13 +55,14 @@ export function ProjectLinks({ links, details }) {
   );
 }
 
-export function ProjectImage({ project }) {
+export function ProjectImage({ project, lang = "en" }) {
+  const { ui } = getContent(lang);
   if (project.image) {
     return (
       <div className="shine relative aspect-video overflow-hidden rounded-xl border border-line">
         <Image
           src={project.image}
-          alt={`Screenshot of ${project.title}`}
+          alt={ui.projects.screenshot(project.title)}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -77,7 +76,7 @@ export function ProjectImage({ project }) {
       <div className="shine flex aspect-video items-center justify-center rounded-xl border border-line bg-gradient-to-br from-emerald-500/15 via-transparent to-cyan-500/10">
         <Image
           src={project.logo}
-          alt={`${project.title} logo`}
+          alt={ui.projects.logo(project.title)}
           width={128}
           height={128}
           className="h-24 w-24 rounded-3xl shadow-lg transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-110 sm:h-32 sm:w-32"
@@ -95,14 +94,15 @@ export function ProjectImage({ project }) {
 
 // Design: cards rise up with a 3D tilt (two at a time, staggered), a light
 // sweeps across the image on hover and the logo tilts.
-function ProjectCard({ project }) {
+function ProjectCard({ project, lang }) {
+  const { ui } = getContent(lang);
   return (
     <article className="group flex h-full flex-col rounded-2xl border border-line bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-emerald-500/10 sm:p-6 dark:shadow-none">
-      <ProjectImage project={project} />
+      <ProjectImage project={project} lang={lang} />
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:mt-6">
         <h4 className="text-xl font-bold text-heading">
-          <Link href={`/projects/${project.slug}`} className="transition-colors hover:text-accent">
+          <Link href={localePath(lang, `/projects/${project.slug}`)} className="transition-colors hover:text-accent">
             {project.title}
           </Link>
         </h4>
@@ -113,14 +113,16 @@ function ProjectCard({ project }) {
 
       {project.builtAt && (
         <p className="mt-2 text-sm text-faint">
-          Built at <span className="font-medium text-body">{project.builtAt}</span>
+          {ui.projects.builtAt[0]}
+          <span className="font-medium text-body">{project.builtAt}</span>
+          {ui.projects.builtAt[1]}
         </p>
       )}
 
       {project.published && (
         <p className="mt-3 inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-accent">
           <PlayIcon className="h-3.5 w-3.5" />
-          Published on Google Play
+          {ui.projects.published}
         </p>
       )}
 
@@ -145,35 +147,25 @@ function ProjectCard({ project }) {
 
       <ProjectLinks
         links={project.links}
-        details={{ href: `/projects/${project.slug}`, label: `${project.title} project details` }}
+        lang={lang}
+        details={{ href: localePath(lang, `/projects/${project.slug}`), label: ui.projects.detailsOf(project.title) }}
       />
     </article>
   );
 }
 
-const groups = [
-  {
-    key: "mobile",
-    title: "Mobile Apps",
-    note: "Cross-platform apps built with Flutter, three of them live on Google Play.",
-  },
-  {
-    key: "web",
-    title: "Web Applications",
-    note: "Full-stack and frontend projects built with ASP.NET Core, Laravel and React.",
-  },
-];
-
-export default function Projects({ standalone }) {
-  const grouped = groups.map((group) => ({
-    ...group,
-    items: projects.filter((project) => project.category === group.key),
+export default function Projects({ standalone, lang = "en" }) {
+  const { projects, ui } = getContent(lang);
+  const grouped = ["mobile", "web"].map((key) => ({
+    key,
+    ...ui.projects.groups[key],
+    items: projects.filter((project) => project.category === key),
   }));
 
   return (
-    <Section id="projects" standalone={standalone} number="04" eyebrow="Projects" title="Things I've built">
+    <Section id="projects" standalone={standalone} number={digits(lang, "04")} eyebrow={ui.projects.eyebrow} title={ui.projects.title}>
       {/* quick jump between the two groups */}
-      <nav aria-label="Project categories" className="-mt-2 mb-8 flex flex-wrap gap-3 sm:-mt-4">
+      <nav aria-label={ui.projects.categories} className="-mt-2 mb-8 flex flex-wrap gap-3 sm:-mt-4">
         {grouped.map((group, i) => (
           <a
             data-reveal="pop"
@@ -184,7 +176,7 @@ export default function Projects({ standalone }) {
           >
             {group.title}
             <span className="rounded-full bg-accent/10 px-2 py-0.5 text-xs text-accent">
-              {group.items.length}
+              {digits(lang, group.items.length)}
             </span>
           </a>
         ))}
@@ -204,7 +196,7 @@ export default function Projects({ standalone }) {
                   data-reveal="tilt"
                   style={{ "--d": `${(i % 2) * 150}ms` }}
                 >
-                  <ProjectCard project={project} />
+                  <ProjectCard project={project} lang={lang} />
                 </div>
               ))}
             </div>

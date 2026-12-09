@@ -3,37 +3,38 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { site, pages } from "@/data/portfolio";
+import { getContent, localePath, splitPath } from "@/data/content";
 import { MenuIcon, CloseIcon } from "./Icons";
 import ThemeToggle from "./ThemeToggle";
 
-// Every link opens its own page (/about, /projects...). The page you are on is highlighted.
-const links = pages.map((page) => ({ href: page.path, label: page.label }));
-
-// "বাংলা" on English pages, "English" on the Bangla page
-function LanguageLink({ pathname, className }) {
-  const onBangla = pathname === "/bn";
-  return onBangla ? (
-    <Link href="/" hrefLang="en" lang="en" className={className}>
-      English
-    </Link>
-  ) : (
-    <Link href="/bn" hrefLang="bn" lang="bn" className={className}>
-      বাংলা
+// Switches to the same page in the other language: /about ⇄ /bn/about
+function LanguageLink({ lang, path, className }) {
+  const other = lang === "bn" ? "en" : "bn";
+  return (
+    <Link href={localePath(other, path)} hrefLang={other} lang={other} className={className}>
+      {getContent(other).ui.langName}
     </Link>
   );
 }
 
+// Every link opens its own page (/about, /projects... or /bn/about ... in Bangla).
+// The page you are on is highlighted.
 export default function Navbar({ hasResume }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const { lang, path } = splitPath(pathname);
+  const { site, pages, ui } = getContent(lang);
+  const links = pages.map((page) => ({ key: page.path, href: localePath(lang, page.path), label: page.label }));
   // /projects/biniyog-club keeps "Projects" highlighted
-  const active =
-    links.find((link) => pathname === link.href || pathname.startsWith(`${link.href}/`))?.href ?? "";
+  const active = links.find((link) => path === link.key || path.startsWith(`${link.key}/`))?.href ?? "";
 
-  // close the mobile menu after moving to another page
-  useEffect(() => setOpen(false), [pathname]);
+  // close the mobile menu after moving to another page,
+  // and keep <html lang> right when switching language without a reload
+  useEffect(() => {
+    setOpen(false);
+    document.documentElement.lang = lang;
+  }, [pathname, lang]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -55,7 +56,7 @@ export default function Navbar({ hasResume }) {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="text-lg font-bold tracking-tight text-heading">
+        <Link href={localePath(lang, "/")} className="text-lg font-bold tracking-tight text-heading">
           {site.shortName}
           <span className="text-accent">.</span>
         </Link>
@@ -83,7 +84,7 @@ export default function Navbar({ hasResume }) {
             ))}
           </ul>
           <div className="flex items-center gap-3">
-            <LanguageLink pathname={pathname} className="rounded-lg px-2 py-2 text-sm font-medium text-muted transition-colors hover:text-heading" />
+            <LanguageLink lang={lang} path={path} className="rounded-lg px-2 py-2 text-sm font-medium text-muted transition-colors hover:text-heading" />
             {hasResume && (
               <a
                 href={site.resume}
@@ -91,21 +92,21 @@ export default function Navbar({ hasResume }) {
                 rel="noopener noreferrer"
                 className="rounded-lg border border-accent/50 px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent/10"
               >
-                Resume
+                {ui.nav.resume}
               </a>
             )}
-            <ThemeToggle />
+            <ThemeToggle label={ui.nav.toggleTheme} />
           </div>
         </div>
 
         {/* mobile: theme toggle stays visible next to the menu button */}
         <div className="flex items-center gap-2 xl:hidden">
-          <ThemeToggle />
+          <ThemeToggle label={ui.nav.toggleTheme} />
           <button
             type="button"
             onClick={() => setOpen(!open)}
             className="rounded-lg p-2 text-body hover:bg-chip hover:text-heading"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? ui.nav.closeMenu : ui.nav.openMenu}
             aria-expanded={open}
           >
             {open ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
@@ -130,7 +131,7 @@ export default function Navbar({ hasResume }) {
             </li>
           ))}
           <li>
-            <LanguageLink pathname={pathname} className="block rounded-lg px-3 py-3 font-medium text-body hover:bg-chip hover:text-heading" />
+            <LanguageLink lang={lang} path={path} className="block rounded-lg px-3 py-3 font-medium text-body hover:bg-chip hover:text-heading" />
           </li>
           {hasResume && (
             <li>
@@ -140,7 +141,7 @@ export default function Navbar({ hasResume }) {
                 rel="noopener noreferrer"
                 className="block rounded-lg px-3 py-3 font-medium text-accent hover:bg-chip"
               >
-                Resume
+                {ui.nav.resume}
               </a>
             </li>
           )}

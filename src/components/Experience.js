@@ -1,16 +1,17 @@
 import Image from "next/image";
-import { experience } from "@/data/portfolio";
+import { digits, getContent } from "@/data/content";
 import Section from "./Section";
 import { ExternalIcon } from "./Icons";
 
 // Design: a timeline. The line draws itself downward, the company logo pops in
 // as the timeline node, and the card slides in from the right with its points
 // and tech tags following in sequence.
-export default function Experience({ standalone }) {
+export default function Experience({ standalone, lang = "en" }) {
+  const { experience, ui } = getContent(lang);
   if (experience.length === 0) return null;
 
   return (
-    <Section id="experience" standalone={standalone} number="02" eyebrow="Experience" title="Where I work">
+    <Section id="experience" standalone={standalone} number={digits(lang, "02")} eyebrow={ui.experience.eyebrow} title={ui.experience.title}>
       <ol className="relative">
         <span
           data-reveal="draw-y"
@@ -32,7 +33,7 @@ export default function Experience({ standalone }) {
                 {job.logo ? (
                   <Image
                     src={job.logo}
-                    alt={`${job.company} logo`}
+                    alt={`${job.company} ${ui.experience.logo}`}
                     width={56}
                     height={56}
                     className="relative h-12 w-12 rounded-full bg-white object-contain shadow-lg ring-4 ring-page sm:h-14 sm:w-14"
@@ -86,7 +87,7 @@ export default function Experience({ standalone }) {
                     {job.current && (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
                         <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                        Current
+                        {ui.experience.current}
                       </span>
                     )}
                   </div>
@@ -107,7 +108,7 @@ export default function Experience({ standalone }) {
                           className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/10 text-[10px] font-bold text-accent"
                           aria-hidden="true"
                         >
-                          {i + 1}
+                          {digits(lang, i + 1)}
                         </span>
                         {point}
                       </li>

@@ -1,18 +1,18 @@
-import { site } from "@/data/portfolio";
+import { digits, getContent } from "@/data/content";
 import Section from "./Section";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
 
-const channels = [
-  { label: "Email", value: site.email, href: `mailto:${site.email}`, Icon: MailIcon },
-  { label: "LinkedIn", value: "md-jakaria76", href: site.linkedin, Icon: LinkedInIcon, external: true },
-  { label: "GitHub", value: "jakaria76", href: site.github, Icon: GitHubIcon, external: true },
-];
-
 // Design: centred layout; a banner with a slowly moving gradient and floating
 // glows zooms in, then the three contact cards pop up one by one.
-export default function Contact({ standalone }) {
+export default function Contact({ standalone, lang = "en" }) {
+  const { site, ui } = getContent(lang);
+  const channels = [
+    { label: ui.contact.email, value: site.email, href: `mailto:${site.email}`, Icon: MailIcon },
+    { label: ui.contact.linkedin, value: "md-jakaria76", href: site.linkedin, Icon: LinkedInIcon, external: true },
+    { label: ui.contact.github, value: "jakaria76", href: site.github, Icon: GitHubIcon, external: true },
+  ];
   return (
-    <Section id="contact" standalone={standalone} number="07" eyebrow="Contact" title="Let's work together" align="center">
+    <Section id="contact" standalone={standalone} number={digits(lang, "07")} eyebrow={ui.contact.eyebrow} title={ui.contact.title} align="center">
       <div
         data-reveal="zoom"
         className="animate-gradient relative overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-emerald-500/15 via-cyan-500/5 to-emerald-500/15 px-5 py-10 text-center sm:px-12 sm:py-14"
@@ -24,8 +24,7 @@ export default function Contact({ standalone }) {
 
         <div className="relative">
           <p className="mx-auto max-w-2xl text-base leading-relaxed text-body sm:text-lg">
-            Have a project idea, a collaboration in mind or just want to say hi? I&apos;m always happy
-            to connect, and my inbox is open.
+            {ui.contact.text}
           </p>
 
           <a
@@ -33,7 +32,7 @@ export default function Contact({ standalone }) {
             className="group mt-8 inline-flex w-full items-center justify-center gap-3 rounded-full bg-accent-solid px-8 py-3.5 font-semibold text-on-accent shadow-lg shadow-emerald-500/25 transition-all hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-xl sm:w-auto"
           >
             <MailIcon className="h-5 w-5 transition-transform group-hover:-rotate-12" />
-            Say hello
+            {ui.contact.cta}
           </a>
 
           <ul className="mx-auto mt-10 grid max-w-4xl gap-3 text-left md:grid-cols-[1.5fr_1fr_1fr] md:gap-4">

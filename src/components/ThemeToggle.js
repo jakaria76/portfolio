@@ -2,7 +2,7 @@
 
 import { MoonIcon, SunIcon } from "./Icons";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ label = "Toggle dark mode" }) {
   function toggleTheme() {
     const isDark = document.documentElement.classList.toggle("dark");
     try {
@@ -16,8 +16,8 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label="Toggle dark mode"
-      title="Toggle dark mode"
+      aria-label={label}
+      title={label}
       className="rounded-lg p-2 text-muted ring-1 ring-line transition-colors hover:bg-chip hover:text-heading"
     >
       {/* CSS picks the icon, so it is always correct even before React loads */}

@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { about, quickFacts } from "@/data/portfolio";
+import { digits, getContent } from "@/data/content";
 import Section from "./Section";
 import { BookIcon, BriefcaseIcon, GraduationIcon, MapPinIcon, PlayIcon } from "./Icons";
 
@@ -26,11 +26,12 @@ export function RichText({ text }) {
 
 // Design: text slides in from the left, the "At a glance" card from the right,
 // and each fact inside the card follows one after another.
-export default function About({ standalone }) {
+export default function About({ standalone, lang = "en" }) {
+  const { about, quickFacts, ui } = getContent(lang);
   const [intro, ...rest] = about;
 
   return (
-    <Section id="about" standalone={standalone} number="01" eyebrow="About" title="A little about me">
+    <Section id="about" standalone={standalone} number={digits(lang, "01")} eyebrow={ui.about.eyebrow} title={ui.about.title}>
       <div className="grid items-start gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
         <div data-reveal="left">
           <p className="text-xl font-medium leading-relaxed text-body sm:text-2xl sm:leading-relaxed">
@@ -60,7 +61,7 @@ export default function About({ standalone }) {
             className="absolute inset-x-6 -top-px h-px bg-gradient-to-r from-transparent via-emerald-500 to-transparent"
             aria-hidden="true"
           />
-          <p className="text-xs font-semibold uppercase tracking-widest text-faint">At a glance</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-faint">{ui.about.glance}</p>
           <dl className="mt-4 divide-y divide-line">
             {quickFacts.map((fact, i) => {
               const Icon = icons[fact.icon] ?? BriefcaseIcon;

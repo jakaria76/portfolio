@@ -1,13 +1,14 @@
-import { education } from "@/data/portfolio";
+import { digits, getContent } from "@/data/content";
 import Section from "./Section";
 import { GraduationIcon } from "./Icons";
 
 // Design: a horizontal roadmap on desktop (a vertical one on mobile).
 // The connecting line draws itself, each step's icon pops in and the cards
 // swing open like pages, one after another.
-export default function Education({ standalone }) {
+export default function Education({ standalone, lang = "en" }) {
+  const { education, ui } = getContent(lang);
   return (
-    <Section id="education" standalone={standalone} number="06" eyebrow="Education" title="Where I've studied">
+    <Section id="education" standalone={standalone} number={digits(lang, "06")} eyebrow={ui.education.eyebrow} title={ui.education.title}>
       <ol className="relative grid gap-6 md:grid-cols-3 md:gap-8">
         {/* connecting line: horizontal on desktop, vertical on mobile */}
         <span

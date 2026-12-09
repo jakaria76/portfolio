@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { publications, site } from "@/data/portfolio";
+import { digits, getContent } from "@/data/content";
 import Section from "./Section";
 import { BookIcon, ExternalIcon } from "./Icons";
 
@@ -22,9 +22,10 @@ function AuthorList({ authors, highlight }) {
 
 // Design: the paper card comes into focus from a blur, wrapped in a
 // gradient border with a large book mark in the corner. Tags pop in.
-export default function Publications({ standalone }) {
+export default function Publications({ standalone, lang = "en" }) {
+  const { publications, site, ui } = getContent(lang);
   return (
-    <Section id="research" standalone={standalone} number="05" eyebrow="Research" title="Publications">
+    <Section id="research" standalone={standalone} number={digits(lang, "05")} eyebrow={ui.research.eyebrow} title={ui.research.title}>
       <div className="space-y-6">
         {publications.map((paper) => (
           <div
@@ -72,7 +73,7 @@ export default function Publications({ standalone }) {
                 className="inline-flex items-center gap-2 rounded-lg bg-accent-solid px-3.5 py-2 text-on-accent transition-colors hover:bg-accent-hover"
               >
                 <ExternalIcon className="h-4 w-4" />
-                Read paper
+                {ui.research.read}
               </a>
               {site.orcid && (
                 <a
@@ -90,7 +91,7 @@ export default function Publications({ standalone }) {
                   ORCID
                 </a>
               )}
-              <span className="break-all text-faint">DOI: {paper.doi}</span>
+              <span className="break-all text-faint">{ui.research.doi}: {paper.doi}</span>
             </div>
             </div>
           </article>

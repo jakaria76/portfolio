@@ -153,26 +153,32 @@ export const experience = [
 export const skills = [
   {
     category: "Languages",
+    icon: "Languages",
     items: ["TypeScript", "JavaScript", "Dart", "C#", "PHP", "C++", "Java", "C"],
   },
   {
     category: "Mobile",
+    icon: "Mobile",
     items: ["Flutter", "Firebase", "Supabase", "Push Notifications", "Biometric Auth", "Google Play Publishing"],
   },
   {
     category: "Backend",
+    icon: "Backend",
     items: ["Next.js", "Node.js", "Prisma ORM", "ASP.NET Core MVC", ".NET 9", "SignalR", "Laravel", "Entity Framework Core", "RESTful APIs", "JWT & OAuth", "Zod"],
   },
   {
     category: "Frontend",
+    icon: "Frontend",
     items: ["React", "Next.js", "Livewire", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "AJAX"],
   },
   {
     category: "Databases & Cloud",
+    icon: "Databases & Cloud",
     items: ["PostgreSQL", "Neon", "SQL Server", "MySQL", "MongoDB", "Firebase", "Supabase", "Cloudinary"],
   },
   {
     category: "DevOps & Tools",
+    icon: "DevOps & Tools",
     items: ["VPS", "Nginx", "PM2", "Vercel", "Git", "GitHub", "Gemini, OpenAI & Groq APIs", "OOP", "Design Patterns"],
   },
 ];
@@ -472,47 +478,61 @@ export const pages = [
   },
 ];
 
-export const getPage = (path) => pages.find((page) => page.path === path);
 
 // ============================================================
-//  Bangla page (/bn). Google reads this page in Bangla, so Bangla
-//  searches (মোঃ জাকারিয়া মাহমুদ, জাকারিয়া ...) can find you.
-//  Wrap words in **double stars** to make them bold.
+//  Small texts used by the design (buttons, labels, headings).
+//  The Bangla versions are in portfolio.bn.js.
 // ============================================================
-export const bangla = {
-  title: "মোঃ জাকারিয়া মাহমুদ – ফুল স্ট্যাক ও মোবাইল অ্যাপ ডেভেলপার",
-  description:
-    "মোঃ জাকারিয়া মাহমুদ (MD. Jakaria Mahmud) ঢাকার মেরিনার্স গ্রুপের একজন ফুল স্ট্যাক ও ফ্লাটার ডেভেলপার। গুগল প্লে-তে তার ৩টি অ্যাপ আছে।",
-  role: "ফুল স্ট্যাক ও মোবাইল অ্যাপ ডেভেলপার",
-  location: "ঢাকা, বাংলাদেশ",
-  about: [
-    "আমি **মোঃ জাকারিয়া মাহমুদ** (MD. Jakaria Mahmud), ঢাকার একজন সফটওয়্যার ও ওয়েব ডেভেলপার। আমি আইডিয়াকে এমন প্রোডাক্টে রূপ দিই, যা মানুষ সত্যিই ব্যবহার করে।",
-    "**মেরিনার্স গ্রুপে** (Mariners Group) আমি **Next.js ও TypeScript** দিয়ে কোম্পানির ERP সিস্টেমের **সেলস ও প্রোডাকশন মডিউল** তৈরি করি, আর **Flutter** দিয়ে **বিনিয়োগ ক্লাব** (Biniyog Club) ইনভেস্টমেন্ট অ্যাপ তৈরি করছি।",
-    "**গুগল প্লে-তে আমার তিনটি অ্যাপ** আছে: একটি ফিনটেক ইনভেস্টমেন্ট অ্যাপ, একটি কমিউনিটি ব্লাড ডোনার অ্যাপ এবং একটি ইসলামিক লাইফস্টাইল অ্যাপ। এছাড়া আমি **ASP.NET Core, Laravel ও React** দিয়েও কাজ করি।",
-    "আমি Wiley-র **Applied AI Letters** জার্নালে প্রকাশিত একটি **পিয়ার-রিভিউড AI গবেষণাপত্রের** সহ-লেখক। পরিষ্কার, সহজে রক্ষণাবেক্ষণযোগ্য কোড আর নির্ভরযোগ্য প্রোডাক্ট তৈরি করাই আমার লক্ষ্য।",
-  ],
-  job: {
-    role: "জুনিয়র সফটওয়্যার ও ওয়েব ডেভেলপার",
-    company: "মেরিনার্স গ্রুপ (Mariners Group)",
-    period: "অক্টোবর ২০২৬ – বর্তমান",
-    detail: "Next.js, TypeScript ও PostgreSQL দিয়ে কোম্পানির ERP সিস্টেম এবং Flutter দিয়ে বিনিয়োগ ক্লাব অ্যাপ তৈরি।",
-  },
-  // project slug → short Bangla description
+export const ui = {
+  langName: "English",
+  loading: "Loading portfolio",
+  nav: { resume: "Resume", openMenu: "Open menu", closeMenu: "Close menu", toggleTheme: "Toggle dark mode" },
+  hero: { badge: "Currently at Mariners Group", viewWork: "View my work", downloadResume: "Download Resume", photoAlt: "Photo of" },
+  about: { eyebrow: "About", title: "A little about me", glance: "At a glance" },
+  experience: { eyebrow: "Experience", title: "Where I work", current: "Current", logo: "logo" },
+  skills: { eyebrow: "Skills", title: "Technologies I work with", count: (n) => `${n} technologies` },
   projects: {
-    "biniyog-club": "বিনিয়োগ ক্লাব: ব্যক্তিগত ও গ্রুপ ইনভেস্টমেন্ট, শেয়ার কেনা ও রিয়েল-টাইম প্রফিট ট্র্যাকিংয়ের ফিনটেক অ্যাপ।",
-    "conscious-student-society-app": "কনশাস স্টুডেন্ট সোসাইটি: ব্লাড ডোনার নেটওয়ার্ক, AI অ্যাসিস্ট্যান্ট ও ইভেন্ট রেজিস্ট্রেশনসহ কমিউনিটি অ্যাপ।",
-    "rojar-alo": "রোজার আলো: নামাজের সময়, কিবলা কম্পাস ও তাসবিহ কাউন্টারসহ ইসলামিক লাইফস্টাইল ও রমজান অ্যাপ।",
-    navigator: "নেভিগেটর: যেকোনো দুই স্টপের মধ্যে বাস খুঁজে পাওয়ার ট্রান্সপোর্ট অ্যাপ।",
-    thesisnest: "থিসিসনেস্ট: প্রপোজাল থেকে অ্যাপ্রুভাল পর্যন্ত বিশ্ববিদ্যালয়ের থিসিস ও গবেষণা ব্যবস্থাপনা প্ল্যাটফর্ম।",
-    "conscious-student-society-web": "কনশাস স্টুডেন্ট সোসাইটি ওয়েব পোর্টাল: নোটিশ, ইভেন্ট, অ্যাডভাইজার ও কমিটি ব্যবস্থাপনা।",
-    bookstore: "বুকস্টোর: কার্ট, উইশলিস্ট ও চেকআউটসহ ই-কমার্স বইয়ের দোকান।",
-    quickbites: "কুইকবাইটস: মেনু, ক্যাটাগরি ফিল্টার ও কার্টসহ ফুড অর্ডারিং ওয়েব অ্যাপ।",
+    eyebrow: "Projects",
+    title: "Things I've built",
+    categories: "Project categories",
+    groups: {
+      mobile: { title: "Mobile Apps", note: "Cross-platform apps built with Flutter, three of them live on Google Play." },
+      web: { title: "Web Applications", note: "Full-stack and frontend projects built with ASP.NET Core, Laravel and React." },
+    },
+    links: { playstore: "Google Play", live: "Live demo", github: "Source code" },
+    details: "Details",
+    detailsOf: (title) => `${title} project details`,
+    // text around the place / your name: "Built at Mariners Group", "Built by <name> at <place>"
+    builtAt: ["Built at ", ""],
+    builtBy: ["Built by ", " at ", ""],
+    published: "Published on Google Play",
+    screenshot: (title) => `Screenshot of ${title}`,
+    logo: (title) => `${title} logo`,
+    kind: { mobile: "Flutter Mobile App", web: "Web Application" },
+    features: "Key features",
+    stack: "Tech stack",
+    more: "More projects",
+    all: "All projects",
   },
-  research:
-    "Wiley-র Applied AI Letters জার্নালে (অক্টোবর ২০২৬) প্রকাশিত গবেষণা: YOLOv11, ভিশন ট্রান্সফরমার ও Segment Anything Model ব্যবহার করে ফলের মান যাচাইয়ের AI পদ্ধতি।",
-  education: [
-    { degree: "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং-এ বি.এসসি.", school: "আহ্‌ছানউল্লা বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (AUST)", period: "২০২২ – ২০২৬" },
-    { degree: "এইচএসসি (বিজ্ঞান), জিপিএ ৫.০০", school: "হামদর্দ পাবলিক কলেজ, ঢাকা", period: "২০১৯ – ২০২১" },
-    { degree: "এসএসসি (বিজ্ঞান), জিপিএ ৫.০০", school: "শম্ভুদিয়া এম এল উচ্চ বিদ্যালয়, রাজশাহী", period: "২০১৭ – ২০১৮" },
-  ],
+  research: { eyebrow: "Research", title: "Publications", read: "Read paper", doi: "DOI" },
+  education: { eyebrow: "Education", title: "Where I've studied" },
+  contact: {
+    eyebrow: "Contact",
+    title: "Let's work together",
+    text: "Have a project idea, a collaboration in mind or just want to say hi? I'm always happy to connect, and my inbox is open.",
+    cta: "Say hello",
+    email: "Email",
+    linkedin: "LinkedIn",
+    github: "GitHub",
+  },
+  footer: { built: "Built with Next.js & Tailwind CSS.", top: "Back to top" },
+  more: {
+    title: "Explore more",
+    label: "More pages",
+    home: "Home",
+    homeNote: "The full portfolio on one page",
+    other: "বাংলা",
+    otherNote: "বাংলায় পুরো পোর্টফোলিও",
+  },
+  breadcrumb: { label: "Breadcrumb", home: "Home" },
 };

@@ -1,28 +1,8 @@
-import { getPage } from "@/data/portfolio";
-import { JsonLd, breadcrumbNode, pageMetadata, personNode, webPageNode, websiteNode } from "@/lib/seo";
-import PageShell from "@/components/PageShell";
-import MorePages from "@/components/MorePages";
-import Experience from "@/components/Experience";
+import SectionView, { sectionMetadata } from "@/views/SectionView";
 
-// Title and description are set in src/data/portfolio.js (pages)
-const page = getPage("/experience");
-
-export const metadata = pageMetadata(page);
+// Title and description: `pages` in src/data/portfolio.js
+export const metadata = sectionMetadata("en", "/experience");
 
 export default function ExperiencePage() {
-  const crumbs = [{ name: page.label, path: page.path }];
-  return (
-    <PageShell>
-      <JsonLd
-        nodes={[
-          websiteNode(),
-          webPageNode({ ...page, type: "WebPage", crumbs }),
-          breadcrumbNode(crumbs),
-          personNode(),
-        ]}
-      />
-      <Experience standalone />
-      <MorePages current={page.path} />
-    </PageShell>
-  );
+  return <SectionView lang="en" path="/experience" />;
 }

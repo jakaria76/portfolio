@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { site, skills, education, experience, projects, publications } from "@/data/portfolio";
+import { getContent, localePath, names } from "@/data/content";
 
 // Shows your photo / resume button only when the file exists in /public
 export function publicFileExists(file) {
@@ -18,21 +19,35 @@ const ogImage = {
   alt: `${site.name} | ${site.title}`,
 };
 
-// Metadata for one page: its own title, description, canonical address and
-// share preview. The layout adds " | MD. Jakaria Mahmud" after the title.
-export function pageMetadata({ path: pagePath, title, description }) {
-  const fullTitle = `${title} | ${site.name}`;
+// The same page in both languages, for hreflang: { en: "/about", bn: "/bn/about" }
+export const languageAlternates = (pagePath) => ({
+  en: localePath("en", pagePath),
+  bn: localePath("bn", pagePath),
+  "x-default": localePath("en", pagePath),
+});
+
+// Metadata for one page: its own title, description, canonical address,
+// language versions (hreflang) and share preview.
+// path is the English form ("/about"); lang "bn" serves it at /bn/about.
+// home: true puts your name first ("MD. Jakaria Mahmud (মোঃ জাকারিয়া মাহমুদ) | ...").
+export function pageMetadata({ path: pagePath, title, description, lang = "en", home = false }) {
+  const name = names(lang);
+  const fullTitle = home
+    ? `${name.primary} (${name.secondary}) | ${title}`
+    : `${title} | ${name.primary}`;
+  const url = localePath(lang, pagePath);
   return {
-    title,
+    title: { absolute: fullTitle },
     description,
-    alternates: { canonical: pagePath },
+    alternates: { canonical: url, languages: languageAlternates(pagePath) },
     openGraph: {
-      type: "website",
-      url: pagePath,
+      type: home ? "profile" : "website",
+      url,
       siteName: site.name,
       title: fullTitle,
       description,
-      locale: "en_US",
+      locale: lang === "bn" ? "bn_BD" : "en_US",
+      alternateLocale: [lang === "bn" ? "en_US" : "bn_BD"],
       images: [ogImage],
     },
     twitter: {
@@ -102,14 +117,15 @@ export function websiteNode() {
     url: site.url,
     name: site.name,
     alternateName: site.alternateNames,
-    inLanguage: "en",
+    inLanguage: ["en", "bn"],
     publisher: { "@id": personId },
   };
 }
 
-// crumbs: [{ name, path }] after Home, e.g. [{ name: "Projects", path: "/projects" }]
-export function breadcrumbNode(crumbs) {
-  const all = [{ name: "Home", path: "/" }, ...crumbs];
+// crumbs: [{ name, path }] after Home, e.g. [{ name: "Projects", path: "/projects" }].
+// Paths are the page's real address (already /bn/... for Bangla).
+export function breadcrumbNode(crumbs, lang = "en") {
+  const all = [{ name: getContent(lang).ui.breadcrumb.home, path: localePath(lang, "/") }, ...crumbs];
   return {
     "@type": "BreadcrumbList",
     "@id": `${pageUrl(all.at(-1).path)}#breadcrumb`,
@@ -123,15 +139,15 @@ export function breadcrumbNode(crumbs) {
 }
 
 // A web page node. type: WebPage, AboutPage, ContactPage, CollectionPage, ProfilePage
-export function webPageNode({ path: pagePath, title, description, type = "WebPage", crumbs }) {
-  const url = pageUrl(pagePath);
+export function webPageNode({ path: pagePath, title, description, type = "WebPage", crumbs, lang = "en" }) {
+  const url = pageUrl(localePath(lang, pagePath));
   return {
     "@type": type,
     "@id": `${url}#webpage`,
     url,
-    name: `${title} | ${site.name}`,
+    name: `${title} | ${names(lang).primary}`,
     description,
-    inLanguage: "en",
+    inLanguage: lang,
     isPartOf: { "@id": websiteId },
     about: { "@id": personId },
     ...(type === "ProfilePage" || type === "AboutPage" ? { mainEntity: { "@id": personId } } : {}),
@@ -139,8 +155,8 @@ export function webPageNode({ path: pagePath, title, description, type = "WebPag
   };
 }
 
-export function projectNode(project) {
-  const url = pageUrl(`/projects/${project.slug}`);
+export function projectNode(project, lang = "en") {
+  const url = pageUrl(localePath(lang, `/projects/${project.slug}`));
   const play = playStoreUrl(project);
   const repo = githubUrl(project);
   const common = {
@@ -192,20 +208,25 @@ export function publicationNode(paper) {
 }
 
 // Home page: the full profile with every app and the paper.
-export function homeJsonLd() {
+export function homeJsonLd(lang = "en") {
+  const content = getContent(lang);
+  const url = pageUrl(localePath(lang, "/"));
+  const name = names(lang);
   return [
     websiteNode(),
     {
       "@type": "ProfilePage",
-      "@id": `${site.url}/#profilepage`,
-      url: site.url,
-      name: `${site.name} | ${site.title}`,
+      "@id": `${url}#profilepage`,
+      url,
+      name: `${name.primary} (${name.secondary}) | ${content.site.title}`,
+      description: content.site.description,
+      inLanguage: lang,
       isPartOf: { "@id": websiteId },
       mainEntity: { "@id": personId },
       dateModified: new Date().toISOString(),
     },
     personNode(),
-    ...projects.filter(playStoreUrl).map(projectNode),
+    ...content.projects.filter(playStoreUrl).map((project) => projectNode(project, lang)),
     ...publications.map(publicationNode),
   ];
 }

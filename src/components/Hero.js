@@ -1,8 +1,11 @@
 import Image from "next/image";
-import { site } from "@/data/portfolio";
+import Link from "next/link";
+import { getContent, localePath, names } from "@/data/content";
 import { ArrowRightIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, MapPinIcon } from "./Icons";
 
-export default function Hero({ hasPhoto, hasResume }) {
+export default function Hero({ hasPhoto, hasResume, lang = "en" }) {
+  const { site, ui } = getContent(lang);
+  const name = names(lang);
   return (
     <section className="relative overflow-hidden pt-24 pb-12 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20">
       {/* soft floating glows in the background */}
@@ -20,7 +23,7 @@ export default function Hero({ hasPhoto, hasResume }) {
             {hasPhoto ? (
               <Image
                 src={site.photo}
-                alt={`Photo of ${site.name}`}
+                alt={`${ui.hero.photoAlt} ${name.primary}`}
                 fill
                 priority
                 sizes="(max-width: 640px) 160px, (max-width: 1024px) 256px, 288px"
@@ -40,14 +43,14 @@ export default function Hero({ hasPhoto, hasResume }) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
-            Currently at Mariners Group
+            {ui.hero.badge}
           </p>
 
           <h1 data-reveal="up" style={{ "--d": "80ms" }} className="mt-5 text-4xl font-extrabold tracking-tight text-heading sm:text-6xl lg:text-7xl">
-            {site.name}
+            {name.primary}
           </h1>
-          <p data-reveal="up" style={{ "--d": "120ms" }} lang="bn" className="mt-2 text-lg font-semibold text-muted sm:text-xl">
-            {site.nameBn}
+          <p data-reveal="up" style={{ "--d": "120ms" }} lang={lang === "bn" ? "en" : "bn"} className="mt-2 text-lg font-semibold text-muted sm:text-xl">
+            {name.secondary}
           </p>
           <p data-reveal="up" style={{ "--d": "160ms" }} className="mt-3 text-xl font-semibold sm:mt-4 sm:text-3xl">
             <span className="bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent">
@@ -64,13 +67,13 @@ export default function Hero({ hasPhoto, hasResume }) {
           </p>
 
           <div data-reveal="up" style={{ "--d": "360ms" }} className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-4 md:justify-start">
-            <a
-              href="/projects"
+            <Link
+              href={localePath(lang, "/projects")}
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-solid px-6 py-3 font-semibold text-on-accent shadow-lg shadow-emerald-500/20 transition-all hover:-translate-y-0.5 hover:bg-accent-hover"
             >
-              View my work
+              {ui.hero.viewWork}
               <ArrowRightIcon className="h-4 w-4" />
-            </a>
+            </Link>
             {hasResume && (
               <a
                 href={site.resume}
@@ -79,7 +82,7 @@ export default function Hero({ hasPhoto, hasResume }) {
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-card px-6 py-3 font-semibold text-heading transition-all hover:-translate-y-0.5 hover:border-accent/40"
               >
                 <DownloadIcon className="h-4 w-4" />
-                Download Resume
+                {ui.hero.downloadResume}
               </a>
             )}
           </div>

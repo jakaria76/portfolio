@@ -1,12 +1,14 @@
-import { site } from "@/data/portfolio";
+import { getContent, names } from "@/data/content";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
 
-export default function Footer() {
+export default function Footer({ lang = "en" }) {
+  const { site, ui } = getContent(lang);
+  const name = names(lang);
   return (
     <footer className="border-t border-line py-8">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-4 text-sm text-faint sm:flex-row sm:px-6">
         <p className="text-center sm:text-left">
-          © {new Date().getFullYear()} {site.name} (<span lang="bn">{site.nameBn}</span>). Built with Next.js &amp; Tailwind CSS.
+          © {new Date().getFullYear()} {name.primary} (<span lang={lang === "bn" ? "en" : "bn"}>{name.secondary}</span>). {ui.footer.built}
         </p>
 
         <div className="flex items-center gap-1">
@@ -23,7 +25,7 @@ export default function Footer() {
             href="#"
             className="ml-3 rounded-lg border border-line px-3 py-1.5 font-medium text-body transition-colors hover:border-accent/40 hover:text-heading"
           >
-            Back to top ↑
+            {ui.footer.top} ↑
           </a>
         </div>
       </div>

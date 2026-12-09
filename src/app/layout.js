@@ -1,10 +1,14 @@
-import { Inter } from "next/font/google";
+import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/portfolio";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+// Inter for English; Noto Sans Bengali (same weights) for Bangla letters.
+// The browser takes each letter from the first font that has it, so mixed
+// English/Bangla text looks right in both languages.
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+const bengali = Noto_Sans_Bengali({ subsets: ["bengali"], display: "swap", variable: "--font-bengali" });
 
-// Home page title, with your name in English and Bangla
+// Default title; every page sets its own (see src/lib/seo.js)
 const fullTitle = `${site.name} (${site.nameBn}) | ${site.title}`;
 
 export const metadata = {
@@ -14,8 +18,6 @@ export const metadata = {
   keywords: site.keywords,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
-  // hreflang: tells Google the English home page and the Bangla page (/bn) are the same profile
-  alternates: { canonical: "/", languages: { en: "/", bn: "/bn", "x-default": "/" } },
   applicationName: site.name,
   openGraph: {
     type: "profile",
@@ -46,12 +48,13 @@ export const viewport = {
 
 // Runs before the page paints, so a visitor who chose dark mode
 // never sees a flash of the light theme. Light is the default.
-const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
+// Also marks Bangla pages (/bn/...) as lang="bn" for the browser.
+const themeScript = `try{var p=location.pathname;if(p==="/bn"||p.indexOf("/bn/")===0)document.documentElement.lang="bn";if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
 
 // Decides before the page paints whether to show the loading screen:
-// shown only on the home page, and skipped for search-engine bots (good for SEO)
+// shown only on the home pages (/ and /bn), and skipped for search-engine bots (good for SEO)
 // and for repeat visits in the same session.
-const preloaderScript = `(function(){var d=document.documentElement;try{var bot=/bot|crawl|spider|slurp|lighthouse|pagespeed|preview|facebookexternalhit|linkedin|whatsapp/i.test(navigator.userAgent);if(bot||location.pathname!=="/"||sessionStorage.getItem("preloaded")){d.classList.add("preloader-skip");return}}catch(e){}d.classList.add("preloading")})();`;
+const preloaderScript = `(function(){var d=document.documentElement;try{var bot=/bot|crawl|spider|slurp|lighthouse|pagespeed|preview|facebookexternalhit|linkedin|whatsapp/i.test(navigator.userAgent);var p=location.pathname;if(bot||(p!=="/"&&p!=="/bn"&&p!=="/bn/")||sessionStorage.getItem("preloaded")){d.classList.add("preloader-skip");return}}catch(e){}d.classList.add("preloading")})();`;
 
 // Turns on scroll animations for real visitors. Bots and people who prefer
 // reduced motion see everything at once. Safety net: if the page script never
@@ -60,7 +63,7 @@ const revealScript = `(function(){var d=document.documentElement;try{if(/bot|cra
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={inter.className} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${bengali.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: revealScript }} />

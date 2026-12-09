@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { site } from "@/data/portfolio";
+import { digits, getContent, names } from "@/data/content";
 
 const FADE_MS = 700;
 
@@ -10,7 +10,8 @@ const FADE_MS = 700;
 // then the progress bar fills for `site.preloaderSeconds` and it fades away.
 // A small script in layout.js adds "preloader-skip" to <html> for repeat
 // visits in the same session and for search-engine bots, which hides it at once.
-export default function Preloader({ hasPhoto }) {
+export default function Preloader({ hasPhoto, lang = "en" }) {
+  const { site, ui } = getContent(lang);
   const [progress, setProgress] = useState(0);
   const [leaving, setLeaving] = useState(false);
   const [gone, setGone] = useState(false);
@@ -71,7 +72,7 @@ export default function Preloader({ hasPhoto }) {
       id="preloader"
       role="status"
       aria-live="polite"
-      aria-label="Loading portfolio"
+      aria-label={ui.loading}
       className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-page px-4 transition-all ease-out ${
         leaving ? "pointer-events-none -translate-y-6 opacity-0" : "opacity-100"
       }`}
@@ -105,7 +106,7 @@ export default function Preloader({ hasPhoto }) {
         </div>
 
         <p className="animate-fade-up mt-7 text-center text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
-          {site.name}
+          {names(lang).primary}
         </p>
         <p className="animate-fade-up mt-2 text-center text-sm font-semibold [animation-delay:120ms] sm:text-base">
           <span className="bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent">
@@ -122,8 +123,8 @@ export default function Preloader({ hasPhoto }) {
             />
           </div>
           <div className="mt-2 flex justify-between text-xs font-medium text-faint">
-            <span>Loading portfolio</span>
-            <span className="tabular-nums">{progress}%</span>
+            <span>{ui.loading}</span>
+            <span className="tabular-nums">{digits(lang, progress)}%</span>
           </div>
         </div>
       </div>

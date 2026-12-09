@@ -1,56 +1,57 @@
 import Link from "next/link";
-import { pages } from "@/data/portfolio";
+import { getContent, localePath } from "@/data/content";
 import { ArrowRightIcon } from "./Icons";
+
+function Card({ href, title, note, ...rest }) {
+  return (
+    <Link
+      href={href}
+      className="group flex h-full items-center justify-between gap-4 rounded-xl border border-line bg-card px-4 py-3.5 transition-colors hover:border-accent/40"
+      {...rest}
+    >
+      <span>
+        <span className="block font-semibold text-heading">{title}</span>
+        <span className="mt-0.5 block text-sm text-muted">{note}</span>
+      </span>
+      <ArrowRightIcon className="h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-1" />
+    </Link>
+  );
+}
 
 // "Explore more" links at the bottom of each inner page. They help visitors keep
 // reading and help Google find and connect every page of the site.
-export default function MorePages({ current }) {
+// path: the page this is shown on (English form, e.g. "/about"), so its own card is left out
+export default function MorePages({ current, path = current ?? "/", lang = "en" }) {
+  const { pages, ui } = getContent(lang);
+  const other = lang === "bn" ? "en" : "bn";
   const others = pages.filter((page) => page.path !== current);
 
   return (
-    <nav aria-label="More pages" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-16">
+    <nav aria-label={ui.more.label} className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-16">
       <div className="border-t border-line pt-10">
-        <p className="text-sm font-semibold uppercase tracking-widest text-faint">Explore more</p>
+        <p className="text-sm font-semibold uppercase tracking-widest text-faint">{ui.more.title}</p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {others.map((page) => (
             <li key={page.path}>
-              <Link
-                href={page.path}
-                className="group flex h-full items-center justify-between gap-4 rounded-xl border border-line bg-card px-4 py-3.5 transition-colors hover:border-accent/40"
-              >
-                <span>
-                  <span className="block font-semibold text-heading">{page.label}</span>
-                  <span className="mt-0.5 block text-sm text-muted">{page.title.split(" – ")[1] ?? page.title}</span>
-                </span>
-                <ArrowRightIcon className="h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-1" />
-              </Link>
+              <Card
+                href={localePath(lang, page.path)}
+                title={page.label}
+                note={page.title.split(" – ")[1] ?? page.title}
+              />
             </li>
           ))}
           <li>
-            <Link
-              href="/"
-              className="group flex h-full items-center justify-between gap-4 rounded-xl border border-line bg-card px-4 py-3.5 transition-colors hover:border-accent/40"
-            >
-              <span>
-                <span className="block font-semibold text-heading">Home</span>
-                <span className="mt-0.5 block text-sm text-muted">The full portfolio on one page</span>
-              </span>
-              <ArrowRightIcon className="h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-1" />
-            </Link>
+            <Card href={localePath(lang, "/")} title={ui.more.home} note={ui.more.homeNote} />
           </li>
           <li>
-            <Link
-              href="/bn"
-              hrefLang="bn"
-              lang="bn"
-              className="group flex h-full items-center justify-between gap-4 rounded-xl border border-line bg-card px-4 py-3.5 transition-colors hover:border-accent/40"
-            >
-              <span>
-                <span className="block font-semibold text-heading">বাংলা</span>
-                <span className="mt-0.5 block text-sm text-muted">বাংলায় আমার প্রোফাইল</span>
-              </span>
-              <ArrowRightIcon className="h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-1" />
-            </Link>
+            {/* the same page in the other language */}
+            <Card
+              href={localePath(other, path)}
+              hrefLang={other}
+              lang={other}
+              title={ui.more.other}
+              note={ui.more.otherNote}
+            />
           </li>
         </ul>
       </div>
