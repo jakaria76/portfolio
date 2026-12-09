@@ -26,7 +26,7 @@ export const site = {
   ],
   title: "Full Stack & Mobile App Developer",
   // Your live site address. If you add a custom domain later, change it here.
-  url: "https://md-jakaria-mahmud.vercel.app",
+  url: "https://www.jakariamahmud.site",
   description:
     "MD. Jakaria Mahmud is a full stack and Flutter developer at Mariners Group, Dhaka, with 3 apps on Google Play, building web and mobile apps with Next.js, Flutter, ASP.NET Core and Laravel.",
   tagline:
