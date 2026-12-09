@@ -62,7 +62,7 @@ export default function Hero({ hasPhoto, hasResume }) {
 
           <div data-reveal="up" style={{ "--d": "360ms" }} className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-4 md:justify-start">
             <a
-              href="#projects"
+              href="/projects"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-solid px-6 py-3 font-semibold text-on-accent shadow-lg shadow-emerald-500/20 transition-all hover:-translate-y-0.5 hover:bg-accent-hover"
             >
               View my work

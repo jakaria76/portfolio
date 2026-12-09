@@ -47,8 +47,9 @@ export const viewport = {
 const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
 
 // Decides before the page paints whether to show the loading screen:
-// skipped for search-engine bots (good for SEO) and for repeat visits in the same session.
-const preloaderScript = `(function(){var d=document.documentElement;try{var bot=/bot|crawl|spider|slurp|lighthouse|pagespeed|preview|facebookexternalhit|linkedin|whatsapp/i.test(navigator.userAgent);if(bot||sessionStorage.getItem("preloaded")){d.classList.add("preloader-skip");return}}catch(e){}d.classList.add("preloading")})();`;
+// shown only on the home page, and skipped for search-engine bots (good for SEO)
+// and for repeat visits in the same session.
+const preloaderScript = `(function(){var d=document.documentElement;try{var bot=/bot|crawl|spider|slurp|lighthouse|pagespeed|preview|facebookexternalhit|linkedin|whatsapp/i.test(navigator.userAgent);if(bot||location.pathname!=="/"||sessionStorage.getItem("preloaded")){d.classList.add("preloader-skip");return}}catch(e){}d.classList.add("preloading")})();`;
 
 // Turns on scroll animations for real visitors. Bots and people who prefer
 // reduced motion see everything at once. Safety net: if the page script never

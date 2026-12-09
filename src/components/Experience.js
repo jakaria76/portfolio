@@ -6,11 +6,11 @@ import { ExternalIcon } from "./Icons";
 // Design: a timeline. The line draws itself downward, the company logo pops in
 // as the timeline node, and the card slides in from the right with its points
 // and tech tags following in sequence.
-export default function Experience() {
+export default function Experience({ standalone }) {
   if (experience.length === 0) return null;
 
   return (
-    <Section id="experience" number="02" eyebrow="Experience" title="Where I work">
+    <Section id="experience" standalone={standalone} number="02" eyebrow="Experience" title="Where I work">
       <ol className="relative">
         <span
           data-reveal="draw-y"

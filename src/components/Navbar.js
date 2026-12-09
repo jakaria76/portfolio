@@ -1,41 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { site } from "@/data/portfolio";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { site, pages } from "@/data/portfolio";
 import { MenuIcon, CloseIcon } from "./Icons";
 import ThemeToggle from "./ThemeToggle";
 
-const links = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#research", label: "Research" },
-  { href: "#education", label: "Education" },
-  { href: "#contact", label: "Contact" },
-];
+// Every link opens its own page (/about, /projects...). The page you are on is highlighted.
+const links = pages.map((page) => ({ href: page.path, label: page.label }));
 
 export default function Navbar({ hasResume }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("");
+  const pathname = usePathname();
+  // /projects/biniyog-club keeps "Projects" highlighted
+  const active =
+    links.find((link) => pathname === link.href || pathname.startsWith(`${link.href}/`))?.href ?? "";
 
-  // highlight the link of the section currently in the middle of the screen
-  useEffect(() => {
-    const sections = links
-      .map((link) => document.getElementById(link.href.slice(1)))
-      .filter(Boolean);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+  // close the mobile menu after moving to another page
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -57,18 +41,18 @@ export default function Navbar({ hasResume }) {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="#" className="text-lg font-bold tracking-tight text-heading">
+        <Link href="/" className="text-lg font-bold tracking-tight text-heading">
           {site.shortName}
           <span className="text-accent">.</span>
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-8 xl:flex">
           <ul className="flex items-center gap-7">
             {links.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
-                  aria-current={active === link.href ? "true" : undefined}
+                  aria-current={active === link.href ? "page" : undefined}
                   className={`relative text-sm transition-colors hover:text-heading ${
                     active === link.href ? "font-medium text-accent" : "text-muted"
                   }`}
@@ -80,7 +64,7 @@ export default function Navbar({ hasResume }) {
                     }`}
                     aria-hidden="true"
                   />
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -118,16 +102,16 @@ export default function Navbar({ hasResume }) {
         <ul className="space-y-1 border-t border-line px-4 pb-4 pt-2 xl:hidden">
           {links.map((link) => (
             <li key={link.href}>
-              <a
+              <Link
                 href={link.href}
                 onClick={() => setOpen(false)}
-                aria-current={active === link.href ? "true" : undefined}
+                aria-current={active === link.href ? "page" : undefined}
                 className={`block rounded-lg px-3 py-3 hover:bg-chip hover:text-heading ${
                   active === link.href ? "bg-chip font-medium text-accent" : "text-body"
                 }`}
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
           {hasResume && (

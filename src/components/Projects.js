@@ -1,9 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import { projects } from "@/data/portfolio";
 import Section from "./Section";
-import { ExternalIcon, GitHubIcon, PlayIcon } from "./Icons";
+import { ArrowRightIcon, ExternalIcon, GitHubIcon, PlayIcon } from "./Icons";
 
-const linkStyles = {
+export const linkStyles = {
   playstore: {
     label: "Google Play",
     Icon: PlayIcon,
@@ -22,9 +23,9 @@ const linkStyles = {
   },
 };
 
-function ProjectLinks({ links }) {
+export function ProjectLinks({ links, details }) {
   const visible = links.filter((link) => link.url);
-  if (visible.length === 0) return null;
+  if (visible.length === 0 && !details) return null;
   return (
     <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6 text-sm font-medium">
       {visible.map((link) => {
@@ -42,11 +43,21 @@ function ProjectLinks({ links }) {
           </a>
         );
       })}
+      {details && (
+        <Link
+          href={details.href}
+          aria-label={details.label}
+          className="ml-auto inline-flex items-center gap-1.5 py-2 text-accent transition-colors hover:text-accent-hover"
+        >
+          Details
+          <ArrowRightIcon className="h-4 w-4" />
+        </Link>
+      )}
     </div>
   );
 }
 
-function ProjectImage({ project }) {
+export function ProjectImage({ project }) {
   if (project.image) {
     return (
       <div className="shine relative aspect-video overflow-hidden rounded-xl border border-line">
@@ -90,7 +101,11 @@ function ProjectCard({ project }) {
       <ProjectImage project={project} />
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:mt-6">
-        <h4 className="text-xl font-bold text-heading">{project.title}</h4>
+        <h4 className="text-xl font-bold text-heading">
+          <Link href={`/projects/${project.slug}`} className="transition-colors hover:text-accent">
+            {project.title}
+          </Link>
+        </h4>
         <span className="shrink-0 rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
           {project.type}
         </span>
@@ -128,7 +143,10 @@ function ProjectCard({ project }) {
         ))}
       </ul>
 
-      <ProjectLinks links={project.links} />
+      <ProjectLinks
+        links={project.links}
+        details={{ href: `/projects/${project.slug}`, label: `${project.title} project details` }}
+      />
     </article>
   );
 }
@@ -146,14 +164,14 @@ const groups = [
   },
 ];
 
-export default function Projects() {
+export default function Projects({ standalone }) {
   const grouped = groups.map((group) => ({
     ...group,
     items: projects.filter((project) => project.category === group.key),
   }));
 
   return (
-    <Section id="projects" number="04" eyebrow="Projects" title="Things I've built">
+    <Section id="projects" standalone={standalone} number="04" eyebrow="Projects" title="Things I've built">
       {/* quick jump between the two groups */}
       <nav aria-label="Project categories" className="-mt-2 mb-8 flex flex-wrap gap-3 sm:-mt-4">
         {grouped.map((group, i) => (

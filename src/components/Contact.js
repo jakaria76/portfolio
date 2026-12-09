@@ -10,9 +10,9 @@ const channels = [
 
 // Design: centred layout; a banner with a slowly moving gradient and floating
 // glows zooms in, then the three contact cards pop up one by one.
-export default function Contact() {
+export default function Contact({ standalone }) {
   return (
-    <Section id="contact" number="07" eyebrow="Contact" title="Let's work together" align="center">
+    <Section id="contact" standalone={standalone} number="07" eyebrow="Contact" title="Let's work together" align="center">
       <div
         data-reveal="zoom"
         className="animate-gradient relative overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-emerald-500/15 via-cyan-500/5 to-emerald-500/15 px-5 py-10 text-center sm:px-12 sm:py-14"

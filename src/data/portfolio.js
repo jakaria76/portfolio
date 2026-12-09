@@ -166,10 +166,13 @@ export const skills = [
 // published: true shows a "Published on Google Play" badge
 // links:     each link shows as a button. Links with an empty url ("") are hidden.
 //            type is "playstore", "github" or "live".
+// slug:      the project's own page address (/projects/<slug>). Lowercase, no spaces, never reuse.
 export const projects = [
   // ---------------- Mobile Apps ----------------
   {
     title: "Biniyog Club",
+    // page address: /projects/biniyog-club
+    slug: "biniyog-club",
     category: "mobile",
     type: "FinTech",
     logo: "/projects/biniyog-club-logo.png",
@@ -193,6 +196,8 @@ export const projects = [
   },
   {
     title: "Conscious Student Society",
+    // page address: /projects/conscious-student-society-app
+    slug: "conscious-student-society-app",
     category: "mobile",
     type: "Community",
     logo: "/projects/css-society-logo.png",
@@ -214,6 +219,8 @@ export const projects = [
   },
   {
     title: "Rojar Alo",
+    // page address: /projects/rojar-alo
+    slug: "rojar-alo",
     category: "mobile",
     type: "Lifestyle",
     logo: "/projects/rojar-alo-logo.png",
@@ -235,6 +242,8 @@ export const projects = [
   },
   {
     title: "Navigator",
+    // page address: /projects/navigator
+    slug: "navigator",
     category: "mobile",
     type: "Transport",
     published: false,
@@ -253,6 +262,8 @@ export const projects = [
   // ---------------- Web Applications ----------------
   {
     title: "ThesisNest",
+    // page address: /projects/thesisnest
+    slug: "thesisnest",
     category: "web",
     type: "Academic Platform",
     published: false,
@@ -273,6 +284,8 @@ export const projects = [
   },
   {
     title: "Conscious Student Society",
+    // page address: /projects/conscious-student-society-web
+    slug: "conscious-student-society-web",
     category: "web",
     type: "Community",
     logo: "/projects/css-society-logo.png",
@@ -293,6 +306,8 @@ export const projects = [
   },
   {
     title: "BookStore",
+    // page address: /projects/bookstore
+    slug: "bookstore",
     category: "web",
     type: "E-commerce",
     published: false,
@@ -313,6 +328,8 @@ export const projects = [
   },
   {
     title: "QuickBites",
+    // page address: /projects/quickbites
+    slug: "quickbites",
     category: "web",
     type: "Food Ordering",
     published: false,
@@ -378,3 +395,64 @@ export const education = [
     detail: "GPA 5.00",
   },
 ];
+
+// ============================================================
+//  Separate pages. Each one has its own address, and Google shows
+//  its title and description in search results.
+//  title:       shown in the browser tab and on Google (your name is added after it)
+//  description: the grey text under the title on Google (keep it under ~155 characters)
+//  label:       the link text in the navbar
+// ============================================================
+export const pages = [
+  {
+    path: "/about",
+    label: "About",
+    title: "About Me – Full Stack & Flutter Developer in Dhaka",
+    description:
+      "About MD. Jakaria Mahmud: a full stack and Flutter developer at Mariners Group, Dhaka, with 3 apps on Google Play and a peer-reviewed AI research paper.",
+  },
+  {
+    path: "/experience",
+    label: "Experience",
+    title: "Work Experience – Software & Web Developer at Mariners Group",
+    description:
+      "MD. Jakaria Mahmud's work experience: building the Mariners Group ERP with Next.js, TypeScript and PostgreSQL, and the Biniyog Club investment app with Flutter.",
+  },
+  {
+    path: "/skills",
+    label: "Skills",
+    title: "Skills – Next.js, Flutter, ASP.NET Core, Laravel & More",
+    description:
+      "Technologies MD. Jakaria Mahmud works with: TypeScript, Dart, C#, PHP, Next.js, React, Flutter, ASP.NET Core, Laravel, PostgreSQL, Firebase, Supabase and Nginx.",
+  },
+  {
+    path: "/projects",
+    label: "Projects",
+    title: "Projects – Mobile Apps & Web Applications",
+    description:
+      "Projects by MD. Jakaria Mahmud: Flutter apps on Google Play (Biniyog Club, Conscious Student Society, Rojar Alo) and web apps built with ASP.NET Core, Laravel and React.",
+  },
+  {
+    path: "/research",
+    label: "Research",
+    title: "Research & Publications – Applied AI Letters (Wiley)",
+    description:
+      "Research by MD. Jakaria Mahmud: co-author of a peer-reviewed paper in Applied AI Letters (Wiley, 2026) on fruit quality assessment with YOLOv11, Vision Transformers and SAM.",
+  },
+  {
+    path: "/education",
+    label: "Education",
+    title: "Education – B.Sc. in CSE, Ahsanullah University (AUST)",
+    description:
+      "Education of MD. Jakaria Mahmud: B.Sc. in Computer Science & Engineering at Ahsanullah University of Science and Technology (AUST), Dhaka; HSC and SSC with GPA 5.00.",
+  },
+  {
+    path: "/contact",
+    label: "Contact",
+    title: "Contact – Hire a Full Stack & Flutter Developer",
+    description:
+      "Contact MD. Jakaria Mahmud, a full stack and Flutter developer in Dhaka, Bangladesh, by email, LinkedIn or GitHub for jobs, freelance work and collaborations.",
+  },
+];
+
+export const getPage = (path) => pages.find((page) => page.path === path);

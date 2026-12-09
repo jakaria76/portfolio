@@ -26,11 +26,11 @@ function RichText({ text }) {
 
 // Design: text slides in from the left, the "At a glance" card from the right,
 // and each fact inside the card follows one after another.
-export default function About() {
+export default function About({ standalone }) {
   const [intro, ...rest] = about;
 
   return (
-    <Section id="about" number="01" eyebrow="About" title="A little about me">
+    <Section id="about" standalone={standalone} number="01" eyebrow="About" title="A little about me">
       <div className="grid items-start gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
         <div data-reveal="left">
           <p className="text-xl font-medium leading-relaxed text-body sm:text-2xl sm:leading-relaxed">
