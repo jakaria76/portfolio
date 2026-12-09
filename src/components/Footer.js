@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="border-t border-line py-8">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-4 text-sm text-faint sm:flex-row sm:px-6">
         <p className="text-center sm:text-left">
-          © {new Date().getFullYear()} {site.name}. Built with Next.js &amp; Tailwind CSS.
+          © {new Date().getFullYear()} {site.name} (<span lang="bn">{site.nameBn}</span>). Built with Next.js &amp; Tailwind CSS.
         </p>
 
         <div className="flex items-center gap-1">

@@ -4,7 +4,8 @@ import { site } from "@/data/portfolio";
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
-const fullTitle = `${site.name} | ${site.title}`;
+// Home page title, with your name in English and Bangla
+const fullTitle = `${site.name} (${site.nameBn}) | ${site.title}`;
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -13,7 +14,8 @@ export const metadata = {
   keywords: site.keywords,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
-  alternates: { canonical: "/" },
+  // hreflang: tells Google the English home page and the Bangla page (/bn) are the same profile
+  alternates: { canonical: "/", languages: { en: "/", bn: "/bn", "x-default": "/" } },
   applicationName: site.name,
   openGraph: {
     type: "profile",

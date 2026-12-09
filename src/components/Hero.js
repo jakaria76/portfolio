@@ -46,6 +46,9 @@ export default function Hero({ hasPhoto, hasResume }) {
           <h1 data-reveal="up" style={{ "--d": "80ms" }} className="mt-5 text-4xl font-extrabold tracking-tight text-heading sm:text-6xl lg:text-7xl">
             {site.name}
           </h1>
+          <p data-reveal="up" style={{ "--d": "120ms" }} lang="bn" className="mt-2 text-lg font-semibold text-muted sm:text-xl">
+            {site.nameBn}
+          </p>
           <p data-reveal="up" style={{ "--d": "160ms" }} className="mt-3 text-xl font-semibold sm:mt-4 sm:text-3xl">
             <span className="bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent">
               {site.title}

@@ -6,7 +6,14 @@ export default function sitemap() {
   const lastModified = new Date();
 
   return [
-    { url: site.url, lastModified, changeFrequency: "monthly", priority: 1 },
+    // English home page and the Bangla page, linked as two languages of the same profile
+    ...[site.url, `${site.url}/bn`].map((url) => ({
+      url,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: url === site.url ? 1 : 0.9,
+      alternates: { languages: { en: site.url, bn: `${site.url}/bn` } },
+    })),
     ...pages.map((page) => ({
       url: `${site.url}${page.path}`,
       lastModified,

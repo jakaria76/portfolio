@@ -8,11 +8,18 @@ export const site = {
   name: "MD. Jakaria Mahmud",
   // Short name: used in the navbar logo where space is tight
   shortName: "MD. Jakaria",
+  // Your name in Bangla: shown under your name on the home page, in the footer,
+  // in the home page title and on the Bangla page (/bn)
+  nameBn: "মোঃ জাকারিয়া মাহমুদ",
   // Other ways people may write your name, including Bangla.
   // Not shown on the page; only Google reads these (structured data), so that
   // English and Bangla searches both point to you.
   alternateNames: [
     "MD. Jakaria",
+    "MD Jakaria",
+    "Md Jakaria",
+    "Md. Jakaria",
+    "MD Jakaria Mahmud",
     "Md Jakaria Mahmud",
     "Md. Jakaria Mahmud",
     "Jakaria Mahmud",
@@ -21,6 +28,8 @@ export const site = {
     "মোঃ জাকারিয়া মাহমুদ",
     "মো. জাকারিয়া মাহমুদ",
     "মোঃ জাকারিয়া",
+    "মো. জাকারিয়া",
+    "মোহাম্মদ জাকারিয়া মাহমুদ",
     "জাকারিয়া মাহমুদ",
     "জাকারিয়া",
   ],
@@ -28,7 +37,7 @@ export const site = {
   // Your live site address. If you add a custom domain later, change it here.
   url: "https://www.jakariamahmud.site",
   description:
-    "MD. Jakaria Mahmud is a full stack and Flutter developer at Mariners Group, Dhaka, with 3 apps on Google Play, building web and mobile apps with Next.js, Flutter, ASP.NET Core and Laravel.",
+    "MD. Jakaria Mahmud (মোঃ জাকারিয়া মাহমুদ) is a full stack and Flutter developer at Mariners Group, Dhaka, with 3 apps on Google Play, building web and mobile apps with Next.js, Flutter, ASP.NET Core and Laravel.",
   tagline:
     "I build web and mobile applications with Next.js, Flutter, ASP.NET Core and Laravel, and I have three apps live on Google Play.",
   email: "jakariamahmud76@gmail.com",
@@ -49,14 +58,22 @@ export const site = {
   // Note: Google ignores the keywords meta tag. Keep this list short and relevant;
   // stuffing it can look like spam. What ranks is the visible text on the page.
   keywords: [
-    // name
+    // name (English)
     "MD. Jakaria Mahmud",
     "Md Jakaria Mahmud",
     "Jakaria Mahmud",
     "MD. Jakaria",
+    "Md Jakaria",
+    "Jakaria",
     "Jakaria Mahmud portfolio",
+    "Jakaria Mahmud developer",
+    // name (Bangla)
     "মোঃ জাকারিয়া মাহমুদ",
+    "মো. জাকারিয়া মাহমুদ",
     "জাকারিয়া মাহমুদ",
+    "মোঃ জাকারিয়া",
+    "জাকারিয়া",
+    "জাকারিয়া মাহমুদ ডেভেলপার",
     // role + place
     "Full Stack Developer Bangladesh",
     "Flutter Developer Bangladesh",
@@ -456,3 +473,46 @@ export const pages = [
 ];
 
 export const getPage = (path) => pages.find((page) => page.path === path);
+
+// ============================================================
+//  Bangla page (/bn). Google reads this page in Bangla, so Bangla
+//  searches (মোঃ জাকারিয়া মাহমুদ, জাকারিয়া ...) can find you.
+//  Wrap words in **double stars** to make them bold.
+// ============================================================
+export const bangla = {
+  title: "মোঃ জাকারিয়া মাহমুদ – ফুল স্ট্যাক ও মোবাইল অ্যাপ ডেভেলপার",
+  description:
+    "মোঃ জাকারিয়া মাহমুদ (MD. Jakaria Mahmud) ঢাকার মেরিনার্স গ্রুপের একজন ফুল স্ট্যাক ও ফ্লাটার ডেভেলপার। গুগল প্লে-তে তার ৩টি অ্যাপ আছে।",
+  role: "ফুল স্ট্যাক ও মোবাইল অ্যাপ ডেভেলপার",
+  location: "ঢাকা, বাংলাদেশ",
+  about: [
+    "আমি **মোঃ জাকারিয়া মাহমুদ** (MD. Jakaria Mahmud), ঢাকার একজন সফটওয়্যার ও ওয়েব ডেভেলপার। আমি আইডিয়াকে এমন প্রোডাক্টে রূপ দিই, যা মানুষ সত্যিই ব্যবহার করে।",
+    "**মেরিনার্স গ্রুপে** (Mariners Group) আমি **Next.js ও TypeScript** দিয়ে কোম্পানির ERP সিস্টেমের **সেলস ও প্রোডাকশন মডিউল** তৈরি করি, আর **Flutter** দিয়ে **বিনিয়োগ ক্লাব** (Biniyog Club) ইনভেস্টমেন্ট অ্যাপ তৈরি করছি।",
+    "**গুগল প্লে-তে আমার তিনটি অ্যাপ** আছে: একটি ফিনটেক ইনভেস্টমেন্ট অ্যাপ, একটি কমিউনিটি ব্লাড ডোনার অ্যাপ এবং একটি ইসলামিক লাইফস্টাইল অ্যাপ। এছাড়া আমি **ASP.NET Core, Laravel ও React** দিয়েও কাজ করি।",
+    "আমি Wiley-র **Applied AI Letters** জার্নালে প্রকাশিত একটি **পিয়ার-রিভিউড AI গবেষণাপত্রের** সহ-লেখক। পরিষ্কার, সহজে রক্ষণাবেক্ষণযোগ্য কোড আর নির্ভরযোগ্য প্রোডাক্ট তৈরি করাই আমার লক্ষ্য।",
+  ],
+  job: {
+    role: "জুনিয়র সফটওয়্যার ও ওয়েব ডেভেলপার",
+    company: "মেরিনার্স গ্রুপ (Mariners Group)",
+    period: "অক্টোবর ২০২৬ – বর্তমান",
+    detail: "Next.js, TypeScript ও PostgreSQL দিয়ে কোম্পানির ERP সিস্টেম এবং Flutter দিয়ে বিনিয়োগ ক্লাব অ্যাপ তৈরি।",
+  },
+  // project slug → short Bangla description
+  projects: {
+    "biniyog-club": "বিনিয়োগ ক্লাব: ব্যক্তিগত ও গ্রুপ ইনভেস্টমেন্ট, শেয়ার কেনা ও রিয়েল-টাইম প্রফিট ট্র্যাকিংয়ের ফিনটেক অ্যাপ।",
+    "conscious-student-society-app": "কনশাস স্টুডেন্ট সোসাইটি: ব্লাড ডোনার নেটওয়ার্ক, AI অ্যাসিস্ট্যান্ট ও ইভেন্ট রেজিস্ট্রেশনসহ কমিউনিটি অ্যাপ।",
+    "rojar-alo": "রোজার আলো: নামাজের সময়, কিবলা কম্পাস ও তাসবিহ কাউন্টারসহ ইসলামিক লাইফস্টাইল ও রমজান অ্যাপ।",
+    navigator: "নেভিগেটর: যেকোনো দুই স্টপের মধ্যে বাস খুঁজে পাওয়ার ট্রান্সপোর্ট অ্যাপ।",
+    thesisnest: "থিসিসনেস্ট: প্রপোজাল থেকে অ্যাপ্রুভাল পর্যন্ত বিশ্ববিদ্যালয়ের থিসিস ও গবেষণা ব্যবস্থাপনা প্ল্যাটফর্ম।",
+    "conscious-student-society-web": "কনশাস স্টুডেন্ট সোসাইটি ওয়েব পোর্টাল: নোটিশ, ইভেন্ট, অ্যাডভাইজার ও কমিটি ব্যবস্থাপনা।",
+    bookstore: "বুকস্টোর: কার্ট, উইশলিস্ট ও চেকআউটসহ ই-কমার্স বইয়ের দোকান।",
+    quickbites: "কুইকবাইটস: মেনু, ক্যাটাগরি ফিল্টার ও কার্টসহ ফুড অর্ডারিং ওয়েব অ্যাপ।",
+  },
+  research:
+    "Wiley-র Applied AI Letters জার্নালে (অক্টোবর ২০২৬) প্রকাশিত গবেষণা: YOLOv11, ভিশন ট্রান্সফরমার ও Segment Anything Model ব্যবহার করে ফলের মান যাচাইয়ের AI পদ্ধতি।",
+  education: [
+    { degree: "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং-এ বি.এসসি.", school: "আহ্‌ছানউল্লা বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (AUST)", period: "২০২২ – ২০২৬" },
+    { degree: "এইচএসসি (বিজ্ঞান), জিপিএ ৫.০০", school: "হামদর্দ পাবলিক কলেজ, ঢাকা", period: "২০১৯ – ২০২১" },
+    { degree: "এসএসসি (বিজ্ঞান), জিপিএ ৫.০০", school: "শম্ভুদিয়া এম এল উচ্চ বিদ্যালয়, রাজশাহী", period: "২০১৭ – ২০১৮" },
+  ],
+};

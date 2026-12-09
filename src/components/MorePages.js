@@ -38,6 +38,20 @@ export default function MorePages({ current }) {
               <ArrowRightIcon className="h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-1" />
             </Link>
           </li>
+          <li>
+            <Link
+              href="/bn"
+              hrefLang="bn"
+              lang="bn"
+              className="group flex h-full items-center justify-between gap-4 rounded-xl border border-line bg-card px-4 py-3.5 transition-colors hover:border-accent/40"
+            >
+              <span>
+                <span className="block font-semibold text-heading">বাংলা</span>
+                <span className="mt-0.5 block text-sm text-muted">বাংলায় আমার প্রোফাইল</span>
+              </span>
+              <ArrowRightIcon className="h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-1" />
+            </Link>
+          </li>
         </ul>
       </div>
     </nav>

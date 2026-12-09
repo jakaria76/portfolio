@@ -12,7 +12,7 @@ const icons = {
 };
 
 // Turns **word** into bold text
-function RichText({ text }) {
+export function RichText({ text }) {
   return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
     i % 2 === 1 ? (
       <strong key={i} className="font-semibold text-heading">

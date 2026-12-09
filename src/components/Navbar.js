@@ -10,6 +10,20 @@ import ThemeToggle from "./ThemeToggle";
 // Every link opens its own page (/about, /projects...). The page you are on is highlighted.
 const links = pages.map((page) => ({ href: page.path, label: page.label }));
 
+// "বাংলা" on English pages, "English" on the Bangla page
+function LanguageLink({ pathname, className }) {
+  const onBangla = pathname === "/bn";
+  return onBangla ? (
+    <Link href="/" hrefLang="en" lang="en" className={className}>
+      English
+    </Link>
+  ) : (
+    <Link href="/bn" hrefLang="bn" lang="bn" className={className}>
+      বাংলা
+    </Link>
+  );
+}
+
 export default function Navbar({ hasResume }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -69,6 +83,7 @@ export default function Navbar({ hasResume }) {
             ))}
           </ul>
           <div className="flex items-center gap-3">
+            <LanguageLink pathname={pathname} className="rounded-lg px-2 py-2 text-sm font-medium text-muted transition-colors hover:text-heading" />
             {hasResume && (
               <a
                 href={site.resume}
@@ -114,6 +129,9 @@ export default function Navbar({ hasResume }) {
               </Link>
             </li>
           ))}
+          <li>
+            <LanguageLink pathname={pathname} className="block rounded-lg px-3 py-3 font-medium text-body hover:bg-chip hover:text-heading" />
+          </li>
           {hasResume && (
             <li>
               <a
